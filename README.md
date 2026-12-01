@@ -7,3 +7,4 @@ My solvers for "advent of code" tasks written using different programming langua
 - 2022: Python
 - 2023: C#
 - 2024: Go
+- 2026: Go
