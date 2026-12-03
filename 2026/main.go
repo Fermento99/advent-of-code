@@ -1,14 +1,14 @@
 package main
 
 import (
-	task "aoc-26/tasks/task_01"
+	task "aoc-26/tasks/task_02"
 	"aoc-26/utils"
 	"fmt"
 	"time"
 )
 
 var isExampleInput bool = false
-var taskNumber string = "01"
+var taskNumber string = "02"
 
 func main() {
 	lines := utils.GetInput(taskNumber, isExampleInput)
