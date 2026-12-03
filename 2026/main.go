@@ -1,28 +1,16 @@
 package main
 
 import (
-	task "aoc-26/tasks/task_02"
-	"aoc-26/utils"
-	"fmt"
-	"time"
+	task "aoc-26/tasks/task_01"
 )
 
-var isExampleInput bool = false
-var taskNumber string = "02"
+var isTest bool = true
+var taskNumber string = "01"
 
 func main() {
-	lines := utils.GetInput(taskNumber, isExampleInput)
-
-	firstStarStart := time.Now()
-	firstSolution := task.FirstStar(lines)
-	firstStarElapsedTime := time.Since(firstStarStart)
-
-	secondStarStart := time.Now()
-	secondSolution := task.SecondStar(lines)
-	secondStarElapsedTime := time.Since(secondStarStart)
-
-	fmt.Println("First solution time: ", firstStarElapsedTime)
-	fmt.Println("First solution: ", firstSolution)
-	fmt.Println("Second solution time: ", secondStarElapsedTime)
-	fmt.Println("Second solution: ", secondSolution)
+	if (isTest) {
+		Test(task.FirstStar, task.SecondStar)
+	} else {
+		Solve(task.FirstStar, task.SecondStar)
+	}
 }
