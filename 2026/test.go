@@ -12,9 +12,9 @@ func RunTests(inputs map[string] []string, tests map[string] int, function func 
 		testName := strings.ToUpper(testKey)
 
 		if (result == testResult) {
-			fmt.Printf("\tTest %v passed (result: %v)\n", testName, testResult)
+			fmt.Printf("\033[32m✔\033[0m\tTest %v passed (result: %v)\n", testName, testResult)
 		} else {
-			fmt.Printf("\tTest %v failed (expected: %v, received: %v)\n", testName, testResult, result)
+			fmt.Printf("\033[31m✘\033[0m\tTest %v failed (expected: %v, received: %v)\n", testName, testResult, result)
 		}
 	}
 }
