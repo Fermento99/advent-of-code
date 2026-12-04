@@ -4,7 +4,7 @@ import (
 	task "aoc-26/tasks/task_04"
 )
 
-var isTest bool = true
+var isTest bool = false
 var taskNumber string = "04"
 
 func main() {
