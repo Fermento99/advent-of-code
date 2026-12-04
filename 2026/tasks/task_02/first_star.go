@@ -12,14 +12,14 @@ func GetPosition(waypoint rune) int {
 }
 
 func GetDistance(a rune, b rune) int {
-	if (a == b) {
+	if a == b {
 		return WAYPOINTS_LENGTH
 	}
 
 	aPosition := GetPosition(a)
 	bPosition := GetPosition(b)
 
-	if (aPosition < bPosition) {
+	if aPosition < bPosition {
 		return bPosition - aPosition
 	} else {
 		return WAYPOINTS_LENGTH - aPosition + bPosition
@@ -40,6 +40,6 @@ func RunProgram(program string) int {
 
 func FirstStar(lines []string) int {
 	program := lines[0]
-	
+
 	return RunProgram(program)
 }

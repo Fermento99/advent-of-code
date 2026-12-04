@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-func Solve(FirstStar, SecondStar func ([]string) int) {
+func Solve(FirstStar, SecondStar func([]string) int) {
 	lines := utils.GetPersonalInput(taskNumber)
 
 	firstStarStart := time.Now()

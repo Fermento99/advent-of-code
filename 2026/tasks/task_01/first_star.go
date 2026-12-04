@@ -5,7 +5,7 @@ import (
 )
 
 type Entry struct {
-	key string
+	key   string
 	value int
 }
 
@@ -17,7 +17,7 @@ func FindTopThree(countMap map[string]int) [3]string {
 		currentEntry := Entry{key, value}
 
 		for i := 0; i < 3 && currentEntry.value > 0; i++ {
-			if (currentEntry.value > topThree[i].value) {
+			if currentEntry.value > topThree[i].value {
 				tempEntry = topThree[i]
 				topThree[i] = currentEntry
 				currentEntry = tempEntry
@@ -32,7 +32,7 @@ func FirstStar(lines []string) int {
 	countMap := GetCountMap(lines)
 
 	topThree := FindTopThree(countMap)
-	idProduct := 1 
+	idProduct := 1
 
 	for _, value := range topThree {
 		parsed, _ := strconv.Atoi(value)

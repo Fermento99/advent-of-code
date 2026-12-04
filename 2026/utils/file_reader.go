@@ -19,7 +19,7 @@ func ReadFile(path string) []string {
 	return lines[:len(lines)-1]
 }
 
-func ReadFiles(path string, prefix string) map[string] []string {
+func ReadFiles(path string, prefix string) map[string][]string {
 	fileMap := make(map[string][]string)
 	files, err := os.ReadDir(path)
 
@@ -38,11 +38,11 @@ func ReadFiles(path string, prefix string) map[string] []string {
 	return fileMap
 }
 
-func ReadInputs(path string) map[string] []string{
+func ReadInputs(path string) map[string][]string {
 	return ReadFiles(path, "input_")
 }
 
-func ReadResults(path string) map[string] int{
+func ReadResults(path string) map[string]int {
 	files := ReadFiles(path, "result_")
 	results := make(map[string]int)
 
@@ -50,7 +50,7 @@ func ReadResults(path string) map[string] int{
 		value, _ := strconv.Atoi(content[0])
 		results[name] = value
 	}
-	
+
 	return results
 }
 
@@ -60,11 +60,10 @@ func GetPersonalInput(taskNumber string) []string {
 	return ReadFile(path)
 }
 
-
 type TestSuite struct {
-	Inputs map[string] []string
-	FisrtStarResults map[string] int
-	SecondStarResults map[string] int
+	Inputs            map[string][]string
+	FisrtStarResults  map[string]int
+	SecondStarResults map[string]int
 }
 
 func GetTests(taskNumber string) TestSuite {
@@ -74,14 +73,13 @@ func GetTests(taskNumber string) TestSuite {
 	firstStarResultsPath := fmt.Sprintf("%v/results_first_star/", pathPrefix)
 	secondStarResultsPath := fmt.Sprintf("%v/results_second_star/", pathPrefix)
 
-	
 	testInputs := ReadInputs(inputsPath)
 	fisrtStarResults := ReadResults(firstStarResultsPath)
 	secondStarResults := ReadResults(secondStarResultsPath)
-	
+
 	return TestSuite{
-		Inputs: testInputs,
-		FisrtStarResults: fisrtStarResults,
+		Inputs:            testInputs,
+		FisrtStarResults:  fisrtStarResults,
 		SecondStarResults: secondStarResults,
 	}
 }

@@ -7,17 +7,17 @@ func FirstStar(lines []string) int {
 	for y, line := range lines {
 		treesInRow := []int{}
 		for x, tree := range line {
-			if (tree == '#') {
+			if tree == '#' {
 				treesInRow = append(treesInRow, x)
 			}
 		}
 
 		for treeAIndex, treeA := range treesInRow {
-			for _, treeB := range treesInRow[treeAIndex + 1:] {
+			for _, treeB := range treesInRow[treeAIndex+1:] {
 				bottomLineIndex := treeB - treeA + y
-				if (bottomLineIndex < maxY) {
+				if bottomLineIndex < maxY {
 					bottomLine := lines[bottomLineIndex]
-					if (bottomLine[treeA] == '#' && bottomLine[treeB] == '#'){
+					if bottomLine[treeA] == '#' && bottomLine[treeB] == '#' {
 						counter++
 					}
 				}

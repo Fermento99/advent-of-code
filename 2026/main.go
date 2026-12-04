@@ -8,7 +8,7 @@ var isTest bool = true
 var taskNumber string = "04"
 
 func main() {
-	if (isTest) {
+	if isTest {
 		Test(task.FirstStar, task.SecondStar)
 	} else {
 		Solve(task.FirstStar, task.SecondStar)

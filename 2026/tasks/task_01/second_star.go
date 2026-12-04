@@ -10,7 +10,7 @@ func FindLastThree(countMap map[string]int) [3]string {
 		currentEntry := Entry{key, value}
 
 		for i := 0; i < 3 && currentEntry.value > 0; i++ {
-			if (currentEntry.value < lastThree[i].value || lastThree[i].value == 0) {
+			if currentEntry.value < lastThree[i].value || lastThree[i].value == 0 {
 				tempEntry = lastThree[i]
 				lastThree[i] = currentEntry
 				currentEntry = tempEntry
@@ -25,7 +25,7 @@ func SecondStar(lines []string) int {
 	countMap := GetCountMap(lines)
 
 	lastThree := FindLastThree(countMap)
-	idProduct := 1 
+	idProduct := 1
 
 	for _, value := range lastThree {
 		parsed, _ := strconv.Atoi(value)
