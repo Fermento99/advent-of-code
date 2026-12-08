@@ -3,7 +3,6 @@ package utils
 import (
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 )
 
@@ -42,13 +41,12 @@ func ReadInputs(path string) map[string][]string {
 	return ReadFiles(path, "input_")
 }
 
-func ReadResults(path string) map[string]int {
+func ReadResults(path string) map[string]string {
 	files := ReadFiles(path, "result_")
-	results := make(map[string]int)
+	results := make(map[string]string)
 
 	for name, content := range files {
-		value, _ := strconv.Atoi(content[0])
-		results[name] = value
+		results[name] = content[0]
 	}
 
 	return results
@@ -62,8 +60,8 @@ func GetPersonalInput(taskNumber string) []string {
 
 type TestSuite struct {
 	Inputs            map[string][]string
-	FisrtStarResults  map[string]int
-	SecondStarResults map[string]int
+	FisrtStarResults  map[string]string
+	SecondStarResults map[string]string
 }
 
 func GetTests(taskNumber string) TestSuite {

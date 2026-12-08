@@ -1,8 +1,11 @@
 package task_02
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
-func SecondStar(lines []string) int {
+func SecondStar(lines []string) string {
 	program := lines[0]
 
 	length := len(program)*WAYPOINTS_LENGTH - WAYPOINTS_LENGTH + 1
@@ -23,5 +26,5 @@ func SecondStar(lines []string) int {
 		}
 	}
 
-	return length
+	return strconv.Itoa(length)
 }

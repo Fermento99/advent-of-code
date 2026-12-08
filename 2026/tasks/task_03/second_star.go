@@ -1,5 +1,7 @@
 package task_template
 
+import "strconv"
+
 type Point struct {
 	X, Y int
 }
@@ -38,7 +40,7 @@ func CheckSquareExists(lines []string, firstPoint, secondPoint, boundry Point) b
 	return true
 }
 
-func SecondStar(lines []string) int {
+func SecondStar(lines []string) string {
 	boundry := Point{X: len(lines[0]), Y: len(lines)}
 	counter := 0
 
@@ -56,5 +58,5 @@ func SecondStar(lines []string) int {
 		}
 	}
 
-	return counter
+	return strconv.Itoa(counter)
 }

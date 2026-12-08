@@ -1,9 +1,5 @@
 package task_06
 
-import (
-	"strconv"
-)
-
 func GetGridCenter(lightsGrid map[string][]string) string {
 	currentNodes := map[string]bool{}
 
@@ -39,15 +35,9 @@ func GetGridCenter(lightsGrid map[string][]string) string {
 	return result
 }
 
-func FirstStar(lines []string) int {
+func FirstStar(lines []string) string {
 	lightGrid := GetLightsGrid(lines)
 	centerNode := GetGridCenter(lightGrid)
 
-	centerNodeValue, err := strconv.Atoi(centerNode)
-
-	if err != nil {
-		panic(err)
-	}
-
-	return centerNodeValue
+	return centerNode
 }

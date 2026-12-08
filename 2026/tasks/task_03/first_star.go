@@ -1,6 +1,8 @@
 package task_template
 
-func FirstStar(lines []string) int {
+import "strconv"
+
+func FirstStar(lines []string) string {
 	maxY := len(lines)
 	counter := 0
 
@@ -25,5 +27,5 @@ func FirstStar(lines []string) int {
 		}
 	}
 
-	return counter
+	return strconv.Itoa(counter)
 }

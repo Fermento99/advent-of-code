@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-func RunTests(inputs map[string][]string, tests map[string]int, function func([]string) int) {
+func RunTests(inputs map[string][]string, tests map[string]string, function func([]string) string) {
 	for testKey, testResult := range tests {
 		testStart := time.Now()
 		result := function(inputs[testKey])
@@ -23,7 +23,7 @@ func RunTests(inputs map[string][]string, tests map[string]int, function func([]
 	}
 }
 
-func Test(FirstStar, SecondStar func([]string) int) {
+func Test(FirstStar, SecondStar func([]string) string) {
 	tests := utils.GetTests(taskNumber)
 
 	fmt.Println("### First Star Tests")

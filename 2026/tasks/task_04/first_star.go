@@ -1,5 +1,7 @@
 package task_04
 
+import "strconv"
+
 func GetPersistedColors(line string) map[rune][]int {
 	persistedColors := make(map[rune][]int)
 
@@ -45,12 +47,12 @@ func CalculateMinInstructionsLength(line string) int {
 	return minLength
 }
 
-func FirstStar(lines []string) int {
+func FirstStar(lines []string) string {
 	sum := 0
 
 	for _, line := range lines {
 		sum += CalculateMinInstructionsLength(line)
 	}
 
-	return sum
+	return strconv.Itoa(sum)
 }

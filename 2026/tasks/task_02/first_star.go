@@ -1,6 +1,7 @@
 package task_02
 
 import (
+	"strconv"
 	"strings"
 )
 
@@ -38,8 +39,6 @@ func RunProgram(program string) int {
 	return distance
 }
 
-func FirstStar(lines []string) int {
-	program := lines[0]
-
-	return RunProgram(program)
+func FirstStar(lines []string) string {
+	return strconv.Itoa(RunProgram(lines[0]))
 }

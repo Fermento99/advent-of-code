@@ -1,5 +1,7 @@
 package task_05
 
+import "strconv"
+
 func FindAllPossibleOutcomes(input string, operations []MicrowaveFunc) map[string]bool {
 	outcomes := map[string]bool{input: true}
 	oldOutcomes := []string{input}
@@ -27,8 +29,8 @@ func FindAllPossibleOutcomes(input string, operations []MicrowaveFunc) map[strin
 	return outcomes
 }
 
-func SecondStar(lines []string) int {
+func SecondStar(lines []string) string {
 	operations := GetOperations(lines[0])
 	outcomeMap := FindAllPossibleOutcomes("0", operations)
-	return SumOutcomes(outcomeMap)
+	return strconv.Itoa(SumOutcomes(outcomeMap))
 }

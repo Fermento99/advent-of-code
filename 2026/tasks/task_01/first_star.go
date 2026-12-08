@@ -28,7 +28,7 @@ func FindTopThree(countMap map[string]int) [3]string {
 	return [3]string{topThree[0].key, topThree[1].key, topThree[2].key}
 }
 
-func FirstStar(lines []string) int {
+func FirstStar(lines []string) string {
 	countMap := GetCountMap(lines)
 
 	topThree := FindTopThree(countMap)
@@ -39,5 +39,5 @@ func FirstStar(lines []string) int {
 		idProduct *= parsed
 	}
 
-	return idProduct
+	return strconv.Itoa(idProduct)
 }

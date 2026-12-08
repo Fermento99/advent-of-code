@@ -1,13 +1,16 @@
 package task_04
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
-func SecondStar(lines []string) int {
+func SecondStar(lines []string) string {
 	var barcodeBilder strings.Builder
 
 	for _, line := range lines {
 		barcodeBilder.WriteString(line)
 	}
 
-	return CalculateMinInstructionsLength(barcodeBilder.String())
+	return strconv.Itoa(CalculateMinInstructionsLength(barcodeBilder.String()))
 }

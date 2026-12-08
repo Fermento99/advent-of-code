@@ -21,7 +21,7 @@ func FindLastThree(countMap map[string]int) [3]string {
 	return [3]string{lastThree[0].key, lastThree[1].key, lastThree[2].key}
 }
 
-func SecondStar(lines []string) int {
+func SecondStar(lines []string) string {
 	countMap := GetCountMap(lines)
 
 	lastThree := FindLastThree(countMap)
@@ -32,5 +32,5 @@ func SecondStar(lines []string) int {
 		idProduct *= parsed
 	}
 
-	return idProduct
+	return strconv.Itoa(idProduct)
 }
