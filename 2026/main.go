@@ -1,11 +1,11 @@
 package main
 
 import (
-	task "aoc-26/tasks/task_05"
+	task "aoc-26/tasks/task_06"
 )
 
 var isTest bool = false
-var taskNumber string = "05"
+var taskNumber string = "06"
 
 func main() {
 	if isTest {
