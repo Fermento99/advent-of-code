@@ -4,18 +4,22 @@ import (
 	"aoc-26/utils"
 	"fmt"
 	"strings"
+	"time"
 )
 
 func RunTests(inputs map[string][]string, tests map[string]int, function func([]string) int) {
 	for testKey, testResult := range tests {
+		testStart := time.Now()
 		result := function(inputs[testKey])
+		testElapsed := time.Since(testStart)
 		testName := strings.ToUpper(testKey)
 
 		if result == testResult {
-			fmt.Printf("\033[32m✔\033[0m\tTest %v passed (result: %v)\n", testName, testResult)
+			fmt.Printf("\033[32m✔\033[0m\tTest %v passed (result: %v)", testName, testResult)
 		} else {
-			fmt.Printf("\033[31m✘\033[0m\tTest %v failed (expected: %v, received: %v)\n", testName, testResult, result)
+			fmt.Printf("\033[31m✘\033[0m\tTest %v failed (expected: %v, received: %v)", testName, testResult, result)
 		}
+		fmt.Printf("\t\tTime elapsed: %v\n", testElapsed)
 	}
 }
 
