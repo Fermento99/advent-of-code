@@ -1,1 +1,1 @@
-0
+test not configured correctly due to input
